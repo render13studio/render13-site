@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Render 13 — 3D Animation, VFX &amp; CGI Studio</title>
-<meta name="description" content="Render 13 is a 3D animation, VFX and CGI studio. Automotive films, character animation, simulation and visual effects for brands, agencies and creators worldwide.">
+<meta name="description" content="Render 13 is a 3D animation, VFX and CGI studio. Automotive films, character animation, simulation and visual effects for brands, agencies and filmmakers worldwide.">
 <meta property="og:title" content="Render 13 — 3D Animation, VFX & CGI Studio">
-<meta property="og:description" content="We don't chase attention. We command it.">
+<meta property="og:description" content="Automotive films, character animation, simulation and visual effects for brands, agencies and filmmakers worldwide.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://render13.com">
 <meta property="og:image" content="https://render13.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#060607">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060607'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Impact,Arial Black' font-size='34' fill='%23c9a96a'%3E13%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#09090a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2309090a'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Impact,Arial Black' font-size='34' fill='%23ece8e1'%3E13%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -29,55 +29,43 @@
       <a href="work.html">Work</a>
       <a href="#reel">Showreel</a>
       <a href="#studio">Studio</a>
-      <a href="#contact" class="btn btn-gold">Start a project</a>
+      <a href="#contact">Contact</a>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="layer glow-a"></div>
-  <div class="layer glow-b"></div>
-  <div class="layer floor"></div>
   <div class="mono par" data-depth="-0.6" data-scroll="0.25">13</div>
-  <div class="layer beam b1"></div><div class="layer beam b2"></div>
-
   <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="kicker">Render 13 — 3D animation, VFX and CGI</p>
-        <h1>We don’t chase attention.<br><span class="gold">We command it.</span></h1>
-        <p class="lead">Brands, agencies and creators come to us when the work has to land. Cars, characters, crowds and worlds, built frame by frame.</p>
-        <div class="cta-row">
-          <a href="work.html" class="btn btn-gold">See the work</a>
-          <a href="#reel" class="btn btn-ghost">Play showreel</a>
-        </div>
+    <div class="screen" id="screen">
+      <div class="bar top"></div><div class="bar bot"></div>
+      <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="rec">Render 13</span><span class="tc" id="tc">00:00:00:00</span></div>
+      <div class="slate">
+        <div><div class="t" id="scT"></div><div class="k" id="scK"></div></div>
+        <div class="n"><span id="scN">01</span> / <span id="scTot"></span></div>
       </div>
-      <div class="showcase par" id="showcase" data-depth="0.25">
-        <div class="sc-frame"></div>
-        <div class="stack" id="stack"></div>
-        <div class="sc-info">
-          <div class="sc-cap"><div class="k" id="scK"></div><div class="t" id="scT"></div></div>
-          <div class="sc-count"><b id="scN">1</b> / <span id="scTot"></span></div>
+    </div>
+    <div class="reelbar" id="bars"></div>
+
+    <div class="hero-foot">
+      <h1>3D animation, VFX and CGI studio</h1>
+      <div>
+        <p>Automotive films, character animation, simulation and visual effects for brands, agencies and filmmakers worldwide.</p>
+        <div class="cta-row">
+          <a href="work.html" class="btn btn-solid">View the work</a>
+          <a href="#reel" class="btn btn-line">Watch showreel</a>
         </div>
-        <div class="bars" id="bars"></div>
       </div>
     </div>
   </div>
 </header>
 
-<section class="proof">
+<section class="proof" style="padding:0">
   <div class="wrap proof-grid">
-    <div class="stat"><b>100M+</b><span>views on films we’ve animated</span></div>
+    <div class="stat"><b>200M+</b><span>views on films we’ve animated</span></div>
     <div class="stat"><b>3×</b><span>international award nominee</span></div>
     <div class="stat"><b>IMDb</b><span>credited artists</span></div>
-    <div class="stat"><b>Global</b><span>specialists and generalists, across continents</span></div>
-  </div>
-</section>
-
-<section class="manifesto" id="manifesto">
-  <div class="mono mono-left par" data-depth="0.5" data-scroll="-0.2">XIII</div>
-  <div class="wrap">
-    <p class="mtext" id="mtext">There are studios that make animation. And there is the studio others are measured against. Every frame is a decision. We make all of them, and we don’t make them twice.</p>
+    <div class="stat"><b>Global</b><span>specialists and generalists across continents</span></div>
   </div>
 </section>
 
@@ -95,13 +83,13 @@
   <div class="mono mono-right par" data-depth="-0.4" data-scroll="0.15">13</div>
   <div class="wrap">
     <div class="sec-head">
-      <h2>The showreel</h2>
-      <p>Two minutes. No filler.</p>
+      <h2>Showreel</h2>
+      <p>Two minutes across product, character and visual effects.</p>
     </div>
     <div class="reel-frame" id="reelFrame">
       <button class="facade" id="reelFacade" aria-label="Play showreel">
         <video src="stingray-loop.mp4" muted loop playsinline autoplay poster="stingray.jpg"></video>
-        <span class="play"></span>
+        <span class="play">Play</span>
       </button>
     </div>
   </div>
@@ -111,13 +99,13 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>What we do</h2>
-      <p>Hover a line to see it.</p>
+      <p>Hover a line to preview.</p>
     </div>
     <ul class="caplist" id="caplist">
-      <li data-v="stingray-loop.mp4"><span class="cn">Automotive &amp; product films</span><span class="cd">Launch films and hero renders that make a product feel inevitable.</span></li>
-      <li data-v="risk-loop.mp4"><span class="cn">Character animation</span><span class="cd">Performance that holds a close-up. Brands, series, trailers.</span></li>
-      <li data-v="portal-loop.mp4"><span class="cn">VFX &amp; simulation</span><span class="cd">CG in live action. Cloth, crowds, smoke and energy.</span></li>
-      <li data-v="trailer-loop.mp4"><span class="cn">Trailers &amp; story</span><span class="cd">Cinematic trailers, documentaries and explainers built to hold attention.</span></li>
+      <li data-v="stingray-loop.mp4"><span class="cn">Automotive and product</span><span class="cd">Launch films and hero renders for cars, devices and consumer products.</span></li>
+      <li data-v="risk-loop.mp4"><span class="cn">Character animation</span><span class="cd">Performance that holds a close-up, for brands, series and trailers.</span></li>
+      <li data-v="portal-loop.mp4"><span class="cn">VFX and simulation</span><span class="cd">CG in live action. Cloth, crowds, smoke and energy effects.</span></li>
+      <li data-v="trailer-loop.mp4"><span class="cn">Trailers and story</span><span class="cd">Cinematic trailers, documentaries and explainers.</span></li>
     </ul>
   </div>
 </section>
@@ -136,24 +124,16 @@
   <div class="mono mono-left par" data-depth="0.35" data-scroll="-0.15">13</div>
   <div class="wrap studio-grid">
     <div>
-      <h2>Story first.<br>Craft always.</h2>
-      <p>Render 13 is a 3D animation, VFX and CGI studio. We start with what your audience must feel, then build every shot to get them there.</p>
-      <p>Much of our work ships white-label for studios and agencies, under NDA. Agency partnerships are welcome.</p>
+      <h2>The studio</h2>
+      <p>Render 13 is a 3D animation, VFX and CGI studio. Every film starts with one question: what must the audience feel. Every shot is built to answer it.</p>
+      <p>Much of our work ships white-label for studios and agencies, under NDA.</p>
     </div>
-    <div class="team">
-      <div class="member">
-        <div class="avatar">Y</div>
-        <div><h3>Yash</h3><div class="role">Founder &amp; Creative Director</div><p>Leads the creative direction on every project.</p></div>
-      </div>
-      <div class="member">
-        <div class="avatar">S</div>
-        <div><h3>Sinhali Vala</h3><div class="role">Partner</div><p>Partner at Render 13, supporting the studio’s business and client relationships.</p></div>
-      </div>
-      <div class="member">
-        <div class="avatar dk">∞</div>
-        <div><h3>Production team</h3><div class="role">Worldwide</div><p>Specialists and generalists across continents, assembled for each project.</p></div>
-      </div>
-    </div>
+    <ul class="credits">
+      <li><span class="r">Founder and creative director</span><span class="nm">Yash<small>Leads the creative direction on every project.</small></span></li>
+      <li><span class="r">Partner</span><span class="nm">Sinhali Vala<small>Supports the studio’s business and client relationships.</small></span></li>
+      <li><span class="r">Production</span><span class="nm">Artists across continents<small>Specialists and generalists, assembled for each project.</small></span></li>
+      <li><span class="r">Clients</span><span class="nm">Brands, agencies, studios<small>Worldwide, often under NDA.</small></span></li>
+    </ul>
   </div>
 </section>
 
@@ -161,11 +141,11 @@
   <video src="trailer-loop.mp4" muted loop playsinline autoplay></video>
   <div class="mono mono-center par" data-depth="-0.3" data-scroll="0.1">13</div>
   <div class="wrap">
-    <h2>Your move.</h2>
-    <p>Tell us what you’re making. We reply within a day with ideas and a plan.</p>
+    <h2>Start a project</h2>
+    <p>Tell us what you’re making. We reply within a day.</p>
     <div class="cta-row center">
-      <a href="mailto:yash@render13.com?subject=Project%20enquiry" class="btn btn-gold">yash@render13.com</a>
-      <a href="https://wa.me/919638801313" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:yash@render13.com?subject=Project%20enquiry" class="btn btn-solid">yash@render13.com</a>
+      <a href="https://wa.me/919638801313" class="btn btn-line" target="_blank" rel="noopener">WhatsApp</a>
     </div>
     <p class="meta">India. Working with clients worldwide.</p>
   </div>
@@ -188,8 +168,6 @@
 
 <script src="data.js"></script>
 <script src="site.js"></script>
-<script>
-  R13.initHome();
-</script>
+<script>R13.initHome();</script>
 </body>
 </html>

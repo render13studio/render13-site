@@ -43,7 +43,8 @@
     el.tabIndex = 0; el.setAttribute('role','button'); el.setAttribute('aria-label', 'Play ' + p.t);
     el.innerHTML = `<img src="${p.id}.jpg" alt="" loading="lazy">
       <video muted loop playsinline preload="none" data-src="${p.id}-loop.mp4"></video>
-      <div class="meta"><div class="cat">${p.c}</div><h3>${p.t}</h3></div>`;
+      <span class="vfc"><i></i><i></i><i></i><i></i></span>
+      <div class="meta"><h3>${p.t}</h3><div class="cat">${p.c}</div></div>`;
     const go = () => openLB(list, idx);
     el.addEventListener('click', go);
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
@@ -69,7 +70,7 @@
       cursor.style.transform = `translate(${cx}px,${cy}px)`;
     }, {passive:true});
     document.addEventListener('pointerover', e => {
-      cursor.classList.toggle('big', !!e.target.closest('.tile,.ytile,.sc,.facade,.caplist li'));
+      cursor.classList.toggle('big', !!e.target.closest('.tile,.ytile,.shot,.facade,.caplist li'));
     });
   }
   const pars = [...document.querySelectorAll('.par')];
@@ -104,58 +105,54 @@
     const byId = Object.fromEntries(D.featured.map(p => [p.id, p]));
     const featList = D.featured.map(asItem);
 
-    // showcase
-    const SLIDE = 5200, ids = D.showcase, stack = $('#stack'), bars = $('#bars');
-    const cards = ids.map(id => {
-      const el = document.createElement('div'); el.className = 'sc phide' + (VERT.has(id) ? ' vert' : '');
+    // hero: widescreen frame, crossfading hero shots, running timecode
+    const SLIDE = 6000, ids = D.showcase, screen = $('#screen'), bars = $('#bars');
+    const shots = ids.map(id => {
+      const el = document.createElement('div'); el.className = 'shot' + (VERT.has(id) ? ' vert' : '');
       el.innerHTML = `<img src="${id}.jpg" alt=""><video muted loop playsinline preload="none" data-src="${id}-loop.mp4"></video>`;
       el.onclick = () => openLB(featList, D.featured.findIndex(p => p.id === id));
-      stack.appendChild(el); bars.appendChild(document.createElement('i')); return el;
+      el.style.cursor = 'pointer';
+      screen.insertBefore(el, screen.firstChild);
+      const b = document.createElement('i'); bars.appendChild(b);
+      return el;
     });
-    $('#scTot').textContent = ids.length;
+    [...bars.children].forEach((b, i) => b.onclick = () => { show(i); start(); });
+    $('#scTot').textContent = String(ids.length).padStart(2, '0');
     bars.style.setProperty('--dur', SLIDE + 'ms');
     let si = 0, timer;
     function show(n){
       si = (n + ids.length) % ids.length;
-      cards.forEach((c, i) => {
-        const d = (i - si + ids.length) % ids.length;
-        c.classList.remove('p0','p1','p2','pout','phide','live');
-        c.classList.add(d === 0 ? 'p0' : d === 1 ? 'p1' : d === 2 ? 'p2' : d === ids.length - 1 ? 'pout' : 'phide');
-        const v = c.querySelector('video');
-        if (d === 0) { if (!v.src) v.src = v.dataset.src; v.currentTime = 0; v.play().then(() => c.classList.add('live')).catch(()=>{}); }
-        else if (d === 1) { if (!v.src) { v.preload = 'auto'; v.src = v.dataset.src; } v.pause(); }
-        else v.pause();
+      shots.forEach((s, i) => {
+        const v = s.querySelector('video');
+        if (i === si) {
+          if (!v.src) v.src = v.dataset.src;
+          v.currentTime = 0; v.play().catch(()=>{});
+          s.classList.add('on');
+        } else {
+          s.classList.remove('on');
+          if (i === (si + 1) % ids.length && !v.src) { v.preload = 'auto'; v.src = v.dataset.src; }
+          setTimeout(() => { if (!s.classList.contains('on')) v.pause(); }, 1500);
+        }
       });
       const p = byId[ids[si]];
-      $('#scK').textContent = p.c; $('#scT').textContent = p.t; $('#scN').textContent = si + 1;
+      $('#scT').textContent = p.t; $('#scK').textContent = p.c;
+      $('#scN').textContent = String(si + 1).padStart(2, '0');
       [...bars.children].forEach((b, i) => b.className = i < si ? 'done' : '');
       void bars.offsetWidth; bars.children[si].className = 'run';
     }
     const start = () => { clearInterval(timer); timer = setInterval(() => show(si + 1), SLIDE); };
     show(0); start();
-    stack.addEventListener('mouseenter', () => { clearInterval(timer); bars.classList.add('paused'); });
-    stack.addEventListener('mouseleave', () => { bars.classList.remove('paused'); show(si + 1); start(); });
+    requestAnimationFrame(() => setTimeout(() => screen.classList.add('opened'), 60));
+    const tc = $('#tc'), t0 = performance.now();
+    (function tick(){
+      const f = Math.floor((performance.now() - t0) / (1000 / 24));
+      const pad = n => String(n).padStart(2, '0');
+      tc.textContent = `${pad(Math.floor(f / 86400) % 24)}:${pad(Math.floor(f / 1440) % 60)}:${pad(Math.floor(f / 24) % 60)}:${pad(f % 24)}`;
+      requestAnimationFrame(tick);
+    })();
 
     fillGrid($('#grid'), D.featured);
     fillGrid($('#bdGrid'), D.breakdowns);
-
-    // manifesto: words light up as the section scrolls through
-    const mt = $('#mtext');
-    const goldFrom = mt.textContent.indexOf('the studio others');
-    let pos = 0;
-    mt.innerHTML = mt.textContent.split(' ').map(w => {
-      const g = pos >= goldFrom && pos < goldFrom + 'the studio others are measured against.'.length;
-      pos += w.length + 1;
-      return `<span class="w${g ? ' g' : ''}">${w}</span>`;
-    }).join(' ');
-    const words = [...mt.querySelectorAll('.w')];
-    const light = () => {
-      const r = mt.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height + innerHeight * .35)));
-      const n = Math.round(p * words.length);
-      words.forEach((w, i) => w.classList.toggle('lit', i < n));
-    };
-    addEventListener('scroll', light, {passive:true}); light();
 
     // capabilities: clip follows the cursor
     const peek = $('#peek'), pv = peek && peek.querySelector('video');
@@ -169,7 +166,7 @@
       });
       let px = 0, py = 0;
       (function follow(){
-        px += (cx + 190 - px) * .15; py += (cy - py) * .15;
+        px += (cx + 220 - px) * .15; py += (cy - py) * .15;
         peek.style.left = px + 'px'; peek.style.top = py + 'px';
         requestAnimationFrame(follow);
       })();

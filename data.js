@@ -14,7 +14,7 @@ window.R13_DATA = {
     {id:'risk',     t:'Risk', c:'Character performance', s:'w4 h2', yt:''},
     {id:'feature',  t:'Feature film composite', c:'VFX in live action', s:'w12 h3', yt:''},
   ],
-  showcase: ['stingray','trailer','portal','runway','gulal','risk','mustang'],
+  showcase: ['stingray','trailer','portal','runway','gulal','risk'],
 
   breakdowns: [
     {id:'bd-character', t:'Character, blockout to final', c:'Breakdown', s:'w6 h3', yt:''},
