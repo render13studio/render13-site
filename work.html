@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work — Render 13</title>
-<meta name="description" content="Selected films, trailers, automotive spots, character animation and VFX by Render 13.">
+<meta name="description" content="Automotive films, trailers, character animation and VFX by Render 13.">
 <meta property="og:title" content="Work — Render 13">
 <meta property="og:image" content="https://render13.com/og.jpg">
-<meta name="theme-color" content="#09090a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060607'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Impact,Arial Black' font-size='34' fill='%23ece8e1'%3E13%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#070708">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070708'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Impact,Arial Black' font-size='34' fill='%23d4a64a'%3E13%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="r13.css?v=1">
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 
 <nav id="nav">
@@ -24,16 +25,16 @@
       <a href="index.html">Home</a>
       <a href="index.html#reel">Showreel</a>
       <a href="index.html#studio">Studio</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="index.html#contact" class="navcta">Start a project</a>
     </div>
   </div>
 </nav>
 
 <header class="page-hero">
-    <div class="mono par" data-depth="-0.5" data-scroll="0.2">13</div>
+  <div class="mono par" data-depth="-0.5" data-scroll="0.2">13</div>
   <div class="wrap">
-    <h1>The work</h1>
-    <p>Cars, characters, crowds and worlds. Click any piece to watch it in full.</p>
+    <h1>The <span>work</span></h1>
+    <p>Cars, characters, crowds and worlds. Select any piece to watch the film.</p>
   </div>
 </header>
 
@@ -47,9 +48,7 @@
       <button class="chip" data-f="story">Trailers and story</button>
     </div>
     <div class="grid" id="grid"></div>
-    <div id="libWrap">
-      <div class="lib" id="lib"></div>
-    </div>
+    <div class="lib" id="lib"></div>
   </div>
 </section>
 
@@ -64,13 +63,14 @@
   </div>
 </section>
 
-<section class="contact" id="contact" style="padding:160px 0">
+<section class="contact" id="contact" style="padding:170px 0">
+  <video src="storm-loop.mp4" muted loop playsinline autoplay></video>
   <div class="mono mono-center par" data-depth="-0.3" data-scroll="0.1">13</div>
   <div class="wrap">
     <h2>Start a project</h2>
     <p>Tell us what you’re making. We reply within a day.</p>
     <div class="cta-row center">
-      <a href="mailto:yash@render13.com?subject=Project%20enquiry" class="btn btn-solid">yash@render13.com</a>
+      <a href="mailto:yash@render13.com?subject=Project%20enquiry" class="btn btn-gold">yash@render13.com</a>
       <a href="https://wa.me/919638801313" class="btn btn-line" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
@@ -91,8 +91,8 @@
   <div class="cap" id="lbCap"></div>
 </div>
 
-<script src="data.js?v=3"></script>
-<script src="site.js?v=3"></script>
+<script src="r13-data.js?v=1"></script>
+<script src="r13.js?v=1"></script>
 <script>R13.initWork();</script>
 </body>
 </html>

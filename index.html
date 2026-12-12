@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Render 13 — 3D Animation, VFX &amp; CGI Studio</title>
 <meta name="description" content="Render 13 is a 3D animation, VFX and CGI studio. Automotive films, character animation, simulation and visual effects for brands, agencies and filmmakers worldwide.">
-<meta property="og:title" content="Render 13 — 3D Animation, VFX & CGI Studio">
-<meta property="og:description" content="Automotive films, character animation, simulation and visual effects for brands, agencies and filmmakers worldwide.">
+<meta property="og:title" content="Render 13 — Built to final pixel">
+<meta property="og:description" content="3D animation, VFX and CGI for brands, agencies and filmmakers worldwide.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://render13.com">
 <meta property="og:image" content="https://render13.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#09090a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2309090a'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Impact,Arial Black' font-size='34' fill='%23ece8e1'%3E13%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#070708">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070708'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Impact,Arial Black' font-size='34' fill='%23d4a64a'%3E13%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="r13.css?v=1">
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 <div class="peek" id="peek" aria-hidden="true"><video muted loop playsinline></video></div>
 
@@ -29,38 +30,49 @@
       <a href="work.html">Work</a>
       <a href="#reel">Showreel</a>
       <a href="#studio">Studio</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact" class="navcta">Start a project</a>
     </div>
   </div>
 </nav>
 
+<!-- HERO: every shot renders live -->
 <header class="hero" id="top">
-  <div class="mono par" data-depth="-0.6" data-scroll="0.25">13</div>
-  <div class="wrap">
-    <div class="screen" id="screen">
-      <div class="bar top"></div><div class="bar bot"></div>
-      <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="rec">Render 13</span><span class="tc" id="tc">00:00:00:00</span></div>
-      <div class="slate">
-        <div><div class="t" id="scT"></div><div class="k" id="scK"></div></div>
-        <div class="n"><span id="scN">01</span> / <span id="scTot"></span></div>
-      </div>
+  <div class="fb" id="fb">
+    <video id="fbVideo" muted playsinline loop preload="auto"></video>
+    <canvas id="fbCanvas"></canvas>
+    <div class="fb-shade"></div>
+    <div class="hud top" aria-hidden="true">
+      <span class="hud-l"><i class="dot"></i>Render 13 <em>/</em> frame buffer</span>
+      <span class="hud-r"><span id="hBk">Buckets 0/0</span><span id="hTm">Time 00:00.00</span><span id="hFr">Frame 0000</span></span>
     </div>
-    <div class="reelbar" id="bars"></div>
-
-    <div class="hero-foot">
-      <h1>3D animation, VFX and CGI studio</h1>
-      <div>
-        <p>Automotive films, character animation, simulation and visual effects for brands, agencies and filmmakers worldwide.</p>
-        <div class="cta-row">
-          <a href="work.html" class="btn btn-solid">View the work</a>
-          <a href="#reel" class="btn btn-line">Watch showreel</a>
-        </div>
-      </div>
+    <div class="hero-title">
+      <div class="state" id="hState">Rendering</div>
+      <h2 class="shot-title" id="hTitle"></h2>
+      <div class="shot-cat" id="hCat"></div>
     </div>
+    <div class="hud bottom" aria-hidden="true">
+      <div class="shots" id="hShots"></div>
+      <span class="hud-r"><span id="hIdx">01 / 06</span></span>
+    </div>
+    <button class="fb-hit" id="fbHit" aria-label="Watch this film"></button>
   </div>
 </header>
 
-<section class="proof" style="padding:0">
+<section class="intro">
+  <div class="mono par" data-depth="-0.5" data-scroll="0.2">13</div>
+  <div class="wrap intro-grid">
+    <h1>Built to<br><span class="g">final pixel.</span></h1>
+    <div class="intro-copy">
+      <p>Render 13 is a 3D animation, VFX and CGI studio. Automotive films, character animation, simulation and visual effects for brands, agencies and filmmakers worldwide.</p>
+      <div class="cta-row">
+        <a href="work.html" class="btn btn-gold">View the work</a>
+        <a href="#reel" class="btn btn-line">Watch showreel</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof">
   <div class="wrap proof-grid">
     <div class="stat"><b>200M+</b><span>views on films we’ve animated</span></div>
     <div class="stat"><b>3×</b><span>international award nominee</span></div>
@@ -88,8 +100,8 @@
     </div>
     <div class="reel-frame" id="reelFrame">
       <button class="facade" id="reelFacade" aria-label="Play showreel">
-        <video src="stingray-loop.mp4" muted loop playsinline autoplay poster="stingray.jpg"></video>
-        <span class="play">Play</span>
+        <video src="duel-loop.mp4" muted loop playsinline autoplay poster="duel.jpg"></video>
+        <span class="play"><i></i>Play showreel</span>
       </button>
     </div>
   </div>
@@ -105,7 +117,7 @@
       <li data-v="stingray-loop.mp4"><span class="cn">Automotive and product</span><span class="cd">Launch films and hero renders for cars, devices and consumer products.</span></li>
       <li data-v="risk-loop.mp4"><span class="cn">Character animation</span><span class="cd">Performance that holds a close-up, for brands, series and trailers.</span></li>
       <li data-v="portal-loop.mp4"><span class="cn">VFX and simulation</span><span class="cd">CG in live action. Cloth, crowds, smoke and energy effects.</span></li>
-      <li data-v="trailer-loop.mp4"><span class="cn">Trailers and story</span><span class="cd">Cinematic trailers, documentaries and explainers.</span></li>
+      <li data-v="duel-loop.mp4"><span class="cn">Trailers and story</span><span class="cd">Cinematic trailers, documentaries and explainers.</span></li>
     </ul>
   </div>
 </section>
@@ -138,13 +150,13 @@
 </section>
 
 <section class="contact" id="contact">
-  <video src="trailer-loop.mp4" muted loop playsinline autoplay></video>
+  <video src="storm-loop.mp4" muted loop playsinline autoplay></video>
   <div class="mono mono-center par" data-depth="-0.3" data-scroll="0.1">13</div>
   <div class="wrap">
     <h2>Start a project</h2>
     <p>Tell us what you’re making. We reply within a day.</p>
     <div class="cta-row center">
-      <a href="mailto:yash@render13.com?subject=Project%20enquiry" class="btn btn-solid">yash@render13.com</a>
+      <a href="mailto:yash@render13.com?subject=Project%20enquiry" class="btn btn-gold">yash@render13.com</a>
       <a href="https://wa.me/919638801313" class="btn btn-line" target="_blank" rel="noopener">WhatsApp</a>
     </div>
     <p class="meta">India. Working with clients worldwide.</p>
@@ -166,8 +178,8 @@
   <div class="cap" id="lbCap"></div>
 </div>
 
-<script src="data.js?v=3"></script>
-<script src="site.js?v=3"></script>
+<script src="r13-data.js?v=1"></script>
+<script src="r13.js?v=1"></script>
 <script>R13.initHome();</script>
 </body>
 </html>
