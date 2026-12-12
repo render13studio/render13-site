@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Render 13</title>
+<meta name="description" content="Selected films, trailers, automotive spots, character animation and VFX by Render 13.">
+<meta property="og:title" content="Work — Render 13">
+<meta property="og:image" content="https://render13.com/og.jpg">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060607'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Impact,Arial Black' font-size='34' fill='%23c9a96a'%3E13%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="index.html" class="logo">RENDER<span>13</span></a>
+    <div class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#reel">Showreel</a>
+      <a href="index.html#studio">Studio</a>
+      <a href="index.html#contact" class="btn btn-gold">Start a project</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="layer glow-a"></div>
+  <div class="mono par" data-depth="-0.5" data-scroll="0.2">13</div>
+  <div class="wrap">
+    <h1>The work.</h1>
+    <p>Cars, characters, crowds and worlds. Click any piece to watch it in full.</p>
+  </div>
+</header>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="filters" id="filters">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="auto">Automotive</button>
+      <button class="chip" data-f="char">Character</button>
+      <button class="chip" data-f="vfx">VFX and simulation</button>
+      <button class="chip" data-f="story">Trailers and story</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div id="libWrap">
+      <div class="lib" id="lib"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bd" style="padding-top:40px">
+  <div class="mono mono-right par" data-depth="-0.4" data-scroll="0.15">13</div>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Behind the frames</h2>
+      <p>From first blockout to final pixel.</p>
+    </div>
+    <div class="bd-grid" id="bdGrid"></div>
+  </div>
+</section>
+
+<section class="contact" id="contact" style="padding:160px 0">
+  <div class="mono mono-center par" data-depth="-0.3" data-scroll="0.1">13</div>
+  <div class="wrap">
+    <h2>Your move.</h2>
+    <p>Tell us what you’re making. We reply within a day with ideas and a plan.</p>
+    <div class="cta-row center">
+      <a href="mailto:yash@render13.com?subject=Project%20enquiry" class="btn btn-gold">yash@render13.com</a>
+      <a href="https://wa.me/919638801313" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">RENDER<span>13</span></span>
+    <span>© <span id="yr"></span> Render 13</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Video player">
+  <button class="x" aria-label="Close">✕</button>
+  <button class="prev" aria-label="Previous">‹</button>
+  <button class="next" aria-label="Next">›</button>
+  <div class="lb-stage" id="lbStage"></div>
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>R13.initWork();</script>
+</body>
+</html>
