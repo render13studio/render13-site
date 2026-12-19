@@ -73,6 +73,7 @@
     if (e.isIntersecting) {
       renderIn(e.target);
       if (!v.src) v.src = v.dataset.src;
+      v.muted = true;
       v.play().then(() => e.target.classList.add('playing')).catch(()=>{});
     } else v.pause();
   }), {threshold:.3});
@@ -131,8 +132,10 @@
     }
     addEventListener('resize', layout); layout();
 
-    function coverRect(){
-      const vw = v.videoWidth || 16, vh = v.videoHeight || 9, ca = cv.width / cv.height, va = vw / vh;
+    let poster = null;
+    const source = () => (v.readyState >= 2 && !v.paused) ? v : (poster && poster.complete && poster.naturalWidth ? poster : null);
+    function coverRect(src){
+      const vw = src.videoWidth || src.naturalWidth || 16, vh = src.videoHeight || src.naturalHeight || 9, ca = cv.width / cv.height, va = vw / vh;
       if (va > ca) { const w = vh * ca; return [(vw - w) / 2, 0, w, vh]; }
       const h = vw / ca; return [0, (vh - h) / 2, vw, h];
     }
@@ -145,11 +148,14 @@
       $('#hTm').textContent = `Time ${pad(Math.floor(sec / 60))}:${(sec % 60).toFixed(2).padStart(5, '0')}`;
       $('#hFr').textContent = `Frame ${pad(Math.floor((v.currentTime || 0) * 30) + 1, 4)}`;
       ctx.clearRect(0, 0, cv.width, cv.height);
-      if (done < N && v.readyState >= 2) {
-        const [sx, sy, sw, sh] = coverRect();
-        ctx.filter = 'grayscale(1) brightness(1.18) contrast(.92)';
-        ctx.drawImage(v, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
-        ctx.filter = 'none';
+      const src = source();
+      if (done < N && src) {
+        const [sx, sy, sw, sh] = coverRect(src);
+        ctx.drawImage(src, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+        // clay pass: desaturate with a blend mode (works on every browser, including older iPhones)
+        ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = 'rgba(60,60,60,1)'; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.globalCompositeOperation = 'source-over';
         // grid of the unrendered frame
         ctx.strokeStyle = 'rgba(238,233,224,.06)'; ctx.lineWidth = 1;
         for (let k = 0; k < done; k++) {
@@ -178,7 +184,8 @@
     function go(n){
       si = (n + ids.length) % ids.length;
       const id = ids[si], p = byId[id];
-      v.src = id + '-loop.mp4'; v.currentTime = 0; v.play().catch(()=>{});
+      poster = new Image(); poster.src = id + '.jpg';
+      v.muted = true; v.poster = id + '.jpg'; v.src = id + '-loop.mp4'; v.play().catch(()=>{});
       t0 = performance.now() + 120;
       $('#hTitle').textContent = p.t; $('#hCat').textContent = p.c;
       $('#hIdx').textContent = `${pad(si + 1)} / ${pad(ids.length)}`;
@@ -239,6 +246,17 @@
       document.querySelectorAll('#grid .tile, #lib .ytile').forEach(t => t.classList.toggle('hide', f !== 'all' && !(t.dataset.f || '').split(' ').includes(f)));
     });
   }
+
+  /* phones in low-power / data-saver mode or in-app browsers block autoplay; the first tap counts as permission */
+  function unlock(){
+    document.querySelectorAll('video').forEach(v => {
+      const r = v.getBoundingClientRect();
+      if (!v.src || !v.paused || r.bottom < 0 || r.top > innerHeight) return;
+      v.muted = true;
+      v.play().then(() => { const t = v.closest('.tile'); if (t) t.classList.add('playing'); }).catch(()=>{});
+    });
+  }
+  ['touchend','click','keydown'].forEach(ev => addEventListener(ev, unlock, {passive:true}));
 
   window.R13 = {initHome, initWork};
 })();
